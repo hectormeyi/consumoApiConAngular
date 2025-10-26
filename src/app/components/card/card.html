@@ -1,0 +1,27 @@
+<div *ngIf="character" class="character-card">
+  <div class="character-image" [style.background-image]="'url(' + character.image + ')'"></div>
+  <div class="character-info">
+    <h3 class="character-name">{{ character.name }}</h3>
+    
+    <div class="character-status">
+      <span class="status-indicator" [ngClass]="getStatusClass()"></span>
+      <p class="status-text">{{ getStatusText() }}</p>
+    </div>
+    
+    <div class="character-detail">
+      <p class="detail-label">Last known location:</p>
+      <p class="detail-value">{{ character.location.name }}</p>
+    </div>
+    
+    <div class="character-detail">
+      <p class="detail-label">Origin:</p>
+      <p class="detail-value">{{ character.origin.name }}</p>
+    </div>
+    
+    <div class="character-detail">
+      <p class="detail-label">ID:</p>
+      <p class="detail-value">#{{ character.id.toString().padStart(3, '0') }}</p>
+    </div>
+  </div>
+</div>
+

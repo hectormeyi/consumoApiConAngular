@@ -1,0 +1,65 @@
+
+<div class="main-container">
+  <div class="content-wrapper">
+    <header class="header">
+      <div class="header-content">
+        <div class="logo-section">
+          <svg class="logo-icon" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+            <path d="M42.4379 44C42.4379 44 36.0744 33.9038 41.1692 24C46.8624 12.9336 42.2078 4 42.2078 4L7.01134 4C7.01134 4 11.6577 12.932 5.96912 23.9969C0.876273 33.9029 7.27094 44 7.27094 44L42.4379 44Z" fill="currentColor"/>
+          </svg>
+          <h2 class="logo-text">Rick and Morty</h2>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="title-section">
+        <h1 class="page-title">Characters</h1>
+      </div>
+
+      <div *ngIf="characters.length > 0 && !isLoading" class="character-grid">
+        <app-card
+          *ngFor="let character of characters" 
+          [character]="character">
+        </app-card>
+      </div>
+
+      <div *ngIf="isLoading" class="loading-container">
+        <p class="loading-text">Loading characters...</p>
+      </div>
+
+      <div *ngIf="characters.length > 0 && !isLoading" class="pagination-container">
+        <button 
+          (click)="previousPage()" 
+          [disabled]="currentPage === 1"
+          class="pagination-arrow"
+          aria-label="Previous page">
+          ‹
+        </button>
+        
+        <button 
+          *ngFor="let page of pages"
+          (click)="onPageChange(page)"
+          [class.active]="currentPage === page"
+          class="pagination-number">
+          {{ page }}
+        </button>
+        
+        <button 
+          (click)="nextPage()" 
+          [disabled]="currentPage === totalPages"
+          class="pagination-arrow"
+          aria-label="Next page">
+          ›
+        </button>
+      </div>
+
+      <p class="pagination-info" *ngIf="characters.length > 0 && !isLoading">
+        Page {{ currentPage }} of {{ totalPages }} - Showing 150 characters 
+      </p>
+    </main>
+
+    <footer class="footer">
+    </footer>
+  </div>
+</div>
